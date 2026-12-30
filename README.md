@@ -349,7 +349,7 @@ Rather than treating these as disconnected tools, the platform uses a unified or
 **Core Areas:** RAG, LLM Integration, Resume Intelligence, MCP, Career Analytics  
 **Status:** Feature-complete implementation; deployment verification pending.
 
-**Repository:** `https://github.com/YOUR_USERNAME/alumnx-ai-companion`
+
 
 ---
 
