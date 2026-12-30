@@ -89,27 +89,30 @@ The application uses a controlled primary and fallback model strategy.
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart TB
-    U[User] --> FE[Next.js Frontend]
-    FE --> API[FastAPI Backend]
+flowchart TD
+    U["User"] --> FE["Next.js Frontend"]
+    FE --> API["FastAPI Backend"]
 
-    API --> AUTH[Authentication & Authorization]
-    API --> ORCH[Unified Intent Orchestrator]
+    API --> AUTH["Authentication and Authorization"]
+    API --> ORCH["Unified Intent Orchestrator"]
 
-    ORCH --> RAG[RAG Knowledge Assistant]
-    ORCH --> RES[Resume Intelligence]
-    ORCH --> CAREER[Career Intelligence]
-    ORCH --> ANALYTICS[Analytics & Observability]
+    ORCH --> RAG["RAG Knowledge Assistant"]
+    ORCH --> RES["Resume Intelligence"]
+    ORCH --> CAREER["Career Intelligence"]
+    ORCH --> ANALYTICS["Analytics and Observability"]
 
-    RAG --> DB[(Supabase PostgreSQL + pgvector)]
-    RES --> GEMINI[Gemini AI]
-    RES --> MCP[Alumnx Jobs MCP]
+    RAG --> DB[("Supabase PostgreSQL + pgvector")]
+
+    RES --> GEMINI["Gemini AI"]
+    RES --> MCP["Alumnx Jobs MCP"]
+
     CAREER --> GEMINI
     CAREER --> DB
+
     ANALYTICS --> DB
 
-    GEMINI --> PRIMARY[Gemini Helium]
-    GEMINI --> FALLBACK[Gemini 4 Hydrogen]
+    GEMINI --> PRIMARY["Gemini Helium - Primary"]
+    GEMINI --> FALLBACK["Gemini 4 Hydrogen - Fallback"]
 ```
 
 ### Technology Stack
